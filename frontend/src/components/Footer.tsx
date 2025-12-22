@@ -1,4 +1,8 @@
 import { Building2, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import React from 'react';
+import AdminLogin from './AdminLogin';
+import AdminSignup from './AdminSignup';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +17,7 @@ export default function Footer() {
               <span className="text-2xl font-bold">SunitaEngineering</span>
             </div>
             <p className="text-gray-400 leading-relaxed">
-              Building excellence since 2004. Your trusted partner in
+              Building excellence since 1996. Your trusted partner in
               construction.
             </p>
             <div className="flex gap-4 mt-6">
@@ -57,7 +61,7 @@ export default function Footer() {
                   Services
                 </a>
               </li>
-               <li>
+              <li>
                 <a href="#about" className="text-gray-400 hover:text-orange-600 transition-colors">
                   About us
                 </a>
@@ -72,6 +76,24 @@ export default function Footer() {
                   Clients
                 </a>
               </li>
+            <li>
+  <Link
+    to="/admin/login"
+    className="text-gray-400 hover:text-orange-600 transition-colors"
+  >
+    Admin Login
+  </Link>
+</li>
+
+<li>
+  <Link
+    to="/admin/signup"
+    className="text-gray-400 hover:text-orange-600 transition-colors"
+  >
+    Admin Signup
+  </Link>
+</li>
+
             </ul>
           </div>
 

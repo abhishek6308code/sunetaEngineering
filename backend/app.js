@@ -128,7 +128,7 @@ app.post('/api/enquiry', async (req, res) => {
 //     }
 // const phoneClean = form.phone.replace(/[^\d+]/g, '');
 //     const digits = phoneClean.replace(/\D/g, '');
-    if (!phoneClean || !/^[6-9]\d{9}$/.test(digits)) {
+    if (!phone || !/^[6-9]\d{9}$/.test(phone)) {
         return res.status(400).json({ error: 'Invalid phone number' });}
     // Check duplicate email or phone
     const exists = await Enquiry.findOne({

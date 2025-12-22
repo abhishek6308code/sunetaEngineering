@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react';
 import { API } from '../api';
+import { useNavigate } from 'react-router-dom'; 
 
 export default function AdminDashboard() {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-
+const navigate = useNavigate();
   useEffect(() => {
     API.get('/admin/enquiries')
       .then(res => setData(res.data || []))
       .catch(() => {
         localStorage.removeItem('admin_token');
-        window.location.href = '/login';
+        navigate('/admin/login');
       })
       .finally(() => setLoading(false));
   }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('admin_token');
-    window.location.href = '/admin/login';
+    navigate('/admin/login');
   };
 
 
